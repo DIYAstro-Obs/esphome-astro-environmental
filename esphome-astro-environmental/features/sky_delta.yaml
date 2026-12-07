@@ -11,6 +11,9 @@ sensor:
   - platform: template
     name: "Sky Temperature Delta"
     id: ent_sky_delta
+    # Sent to Home Assistant also when unchanged: otherwise Home Assistant drops an unchanged value and a watchdog
+    # (for example of ASCOM Alpaca Safety) takes a steady value for a station that has stopped reporting.
+    force_update: true
     icon: "mdi:thermometer-minus"
     unit_of_measurement: "°C"
     state_class: measurement

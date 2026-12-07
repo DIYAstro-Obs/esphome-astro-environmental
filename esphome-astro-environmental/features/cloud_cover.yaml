@@ -50,6 +50,9 @@ sensor:
   - platform: template
     name: "Cloud Cover"
     id: ent_cloud_cover
+    # Sent to Home Assistant also when unchanged: otherwise Home Assistant drops an unchanged value and a watchdog
+    # (for example of ASCOM Alpaca Safety) takes a steady value for a station that has stopped reporting.
+    force_update: true
     icon: "mdi:weather-cloudy"
     unit_of_measurement: "%"
     state_class: measurement

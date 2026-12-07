@@ -140,6 +140,9 @@ sensor:
   - platform: template
     name: "Sky Quality"
     id: ent_sky_quality
+    # Sent to Home Assistant also when unchanged: otherwise Home Assistant drops an unchanged value and a watchdog
+    # (for example of ASCOM Alpaca Safety) takes a steady value for a station that has stopped reporting.
+    force_update: true
     internal: ${ not sensor_sky_quality }
     icon: "mdi:weather-night"
     state_class: measurement

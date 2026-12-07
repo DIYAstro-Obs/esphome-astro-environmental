@@ -9,6 +9,9 @@ sensor:
     source_id: wind_speed_3s
     name: "Wind Speed"
     id: ent_wind_speed
+    # Sent to Home Assistant also when unchanged: otherwise Home Assistant drops an unchanged value and a watchdog
+    # (for example of ASCOM Alpaca Safety) takes a steady value for a station that has stopped reporting.
+    force_update: true
     icon: "mdi:weather-windy"
     device_class: wind_speed
     state_class: measurement

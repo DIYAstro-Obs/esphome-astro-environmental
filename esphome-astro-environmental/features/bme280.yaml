@@ -28,6 +28,9 @@ sensor:
     humidity:
       name: "Humidity"
       id: ent_humidity
+      # Sent to Home Assistant also when unchanged: otherwise Home Assistant drops an unchanged value and a watchdog
+      # (for example of ASCOM Alpaca Safety) takes a steady value for a station that has stopped reporting.
+      force_update: true
       internal: ${ not sensor_humidity }
       oversampling: 4x
       accuracy_decimals: 1

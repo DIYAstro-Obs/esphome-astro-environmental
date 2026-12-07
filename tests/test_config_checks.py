@@ -289,3 +289,27 @@ def test_without_the_sqm_there_is_no_chip(tmp_path):
 def test_every_example_validates(tmp_path, example):
     code, output = run_config(tmp_path, {}, base=example)
     assert code == 0, output[-2500:]
+
+
+# The values a safety rule typically watches (ASCOM Alpaca Safety and its watchdog): they must reach Home Assistant
+# also when they do not change, otherwise a calm night looks like a station that has stopped reporting.
+FORCE_UPDATE = {"Wind Speed", "Wind Gust", "Sky Temperature Delta", "Cloud Cover", "Humidity", "Dew Point", "Sky Quality"}
+
+
+def _named_sensors(config: dict) -> dict:
+    """name -> sensor config, the sub-sensors of a platform (bme280: humidity, ...) included."""
+    found = {}
+    for sensor in config.get("sensor") or []:
+        for node in [sensor, *(v for v in sensor.values() if isinstance(v, dict))]:
+            if isinstance(node.get("name"), str):
+                found[node["name"]] = node
+    return found
+
+
+def test_the_values_safety_rules_watch_are_sent_also_when_unchanged(tmp_path):
+    returncode, output = run_config(tmp_path, {"sqm": "true"})
+    assert returncode == 0, output
+    sensors = _named_sensors(load_config(output))
+    assert {name: sensors.get(name, {}).get("force_update") for name in FORCE_UPDATE} == dict.fromkeys(FORCE_UPDATE, True)
+    # the others keep the default: every forced update is a row in the database of Home Assistant
+    assert sensors["Pressure"].get("force_update") is not True

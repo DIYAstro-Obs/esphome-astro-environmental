@@ -155,6 +155,8 @@ Settings in Home Assistant (entity category *config*, they survive a restart and
 
 Health sensors: Free Heap, Min Free Heap, Uptime, Reset Reason, WiFi RSSI, IP Address, WiFi SSID, WiFi BSSID.
 
+Wind Speed, Wind Gust, Sky Temperature Delta, Cloud Cover, Humidity, Dew Point and Sky Quality are sent with `force_update`: Home Assistant gets every value, also an unchanged one. Without it Home Assistant drops a value that has not changed, so on a calm night the wind stays at 0 without a new report, and a watchdog (for example of ASCOM Alpaca Safety) takes the station for silent and reports unsafe. Each of these values is a row in the Home Assistant database (Wind every 15 s, the others every 30 to 60 s).
+
 ## Calculated Values
 
 **Dew point** (Magnus formula, constants of Sonntag 1990, valid from -45 to +60 °C):
